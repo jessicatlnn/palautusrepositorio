@@ -1,6 +1,6 @@
 # palautusrepositorio
 
-# OHTU  Projekti
+# OHTU Projekti
 
 https://github.com/jessicatlnn/ohtuvarasto
 \
