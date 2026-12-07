@@ -16,3 +16,6 @@ class Sovelluslogiikka:
 
     def arvo(self):
         return self._arvo
+
+    def kumoa(self, edellinen_arvo):
+        self._arvo = edellinen_arvo
