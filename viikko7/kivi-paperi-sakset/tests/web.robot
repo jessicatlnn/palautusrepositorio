@@ -26,12 +26,12 @@ Tekoälytila palauttaa käyvän siirron
     Status Should Be    200    ${response}
     Should Contain Any    ${response.json()}[opponent]    石    紙    鋏
 
-Peli päättyy viidenteen voittoon
+Peli päättyy kolmanteen pisteeseen kahden voiton johdolla
     Valitse pelitila    friend
-    FOR    ${i}    IN RANGE    5
+    FOR    ${i}    IN RANGE    3
         ${response}=    Pelaa ystäväkierros    k    s
     END
-    Should Be Equal As Numbers    ${response.json()}[state][ekan_pisteet]    5
+    Should Be Equal As Numbers    ${response.json()}[state][ekan_pisteet]    3
     Should Be True    ${response.json()}[state][peli_paattynyt]
     Should Be Equal    ${response.json()}[state][voittaja]    eka
 
