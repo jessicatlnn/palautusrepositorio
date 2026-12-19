@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="fi">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Kivi, Paperi, Sakset</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="app-shell">
+        <header class="topbar">
+            <div>
+                <p class="eyebrow">じゃんけん</p>
+                <h1>Kivi <span>・</span> Paperi <span>・</span> Sakset</h1>
+            </div>
+            <form method="post" action="/reset">
+                <button class="icon-button" type="submit" aria-label="Nollaa peli" title="Nollaa peli">↻</button>
+            </form>
+        </header>
+
+        <nav class="mode-tabs" aria-label="Pelitila">
+            {% for mode, name in [('friend', 'Ystävä'), ('ai', 'Tekoäly'), ('memory', 'Muistava')] %}
+            <form method="post" action="/mode">
+                <input type="hidden" name="mode" value="{{ mode }}">
+                <button class="mode-button{% if state.mode == mode %} active{% endif %}" type="submit">{{ name }}</button>
+            </form>
+            {% endfor %}
+        </nav>
+
+        <section class="scoreboard" aria-label="Pistetilanne">
+            <article>
+                <span>Sinä</span>
+                <strong id="player-score">{{ state.ekan_pisteet }}</strong>
+            </article>
+            <article class="tie-score">
+                <span>Tasapelit</span>
+                <strong id="tie-score">{{ state.tasapelit }}</strong>
+            </article>
+            <article>
+                <span>Vastustaja</span>
+                <strong id="opponent-score">{{ state.tokan_pisteet }}</strong>
+            </article>
+        </section>
+
+        <section class="arena">
+            <div class="player-panel">
+                <p class="panel-label">Ensimmäinen pelaaja</p>
+                <div class="move-grid" data-player="1">
+                    {% for key, move in moves.items() %}
+                    <button class="move-card" type="button" data-move="{{ key }}" aria-label="{{ move.label }}">
+                        <span class="move-symbol">{{ move.symbol }}</span>
+                        <span class="move-name">{{ move.label }}</span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            {% if state.mode == 'friend' %}
+            <div class="versus" aria-hidden="true">対</div>
+            <div class="player-panel">
+                <p class="panel-label">Toinen pelaaja</p>
+                <div class="move-grid" data-player="2">
+                    {% for key, move in moves.items() %}
+                    <button class="move-card opponent-choice" type="button" data-move="{{ key }}" aria-label="Toisen pelaajan {{ move.label }}">
+                        <span class="move-symbol">{{ move.symbol }}</span>
+                        <span class="move-name">{{ move.label }}</span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+            {% else %}
+            <div class="versus" aria-hidden="true">対</div>
+            <div class="opponent-panel">
+                <p class="panel-label">Vastustajan siirto</p>
+                <div class="opponent-display" id="opponent-display">
+                    <span class="opponent-symbol">？</span>
+                    <span class="opponent-name">Valitse siirtosi</span>
+                </div>
+            </div>
+            {% endif %}
+        </section>
+
+        {% if state.mode == 'friend' %}
+        <button class="play-button" id="play-button" type="button" disabled>Pelaa kierros</button>
+        {% endif %}
+
+        <div class="round-result" id="round-result" aria-live="polite"></div>
+
+        <section class="history-section">
+            <div class="history-heading">
+                <h2>Viimeiset kierrokset</h2>
+                <span id="mode-name">{{ state.mode_name }}</span>
+            </div>
+            <div class="history-list" id="history-list">
+                {% for round in state.history %}
+                <article class="history-row {{ round.type }}">
+                    <span class="round-number">#{{ round.number }}</span>
+                    <span class="round-move">{{ round.player }}</span>
+                    <span class="round-verb">対</span>
+                    <span class="round-move">{{ round.opponent }}</span>
+                    <strong>{{ round.result }}</strong>
+                </article>
+                {% else %}
+                <p class="empty-history">Ensimmäinen kierros odottaa.</p>
+                {% endfor %}
+            </div>
+        </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</body>
+</html>

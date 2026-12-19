@@ -1,0 +1,276 @@
+:root {
+    --ink: #2f2924;
+    --paper: #fffaf2;
+    --sakura: #eeb8c4;
+    --sakura-dark: #c96f86;
+    --red: #b94b55;
+    --green: #647a68;
+    --gold: #d3aa61;
+    --line: #ded3c5;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--ink);
+    font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", "Trebuchet MS", sans-serif;
+    background-color: #f7eee4;
+    background-image:
+        radial-gradient(circle at 12px 12px, rgba(201, 111, 134, 0.12) 2px, transparent 3px),
+        radial-gradient(circle at 12px 12px, rgba(100, 122, 104, 0.09) 1px, transparent 2px);
+    background-size: 24px 24px;
+}
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+
+.app-shell {
+    width: min(960px, calc(100% - 32px));
+    margin: 32px auto;
+}
+
+.topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 18px;
+}
+
+.eyebrow {
+    margin: 0 0 4px;
+    color: var(--sakura-dark);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.18em;
+}
+
+h1 {
+    margin: 0;
+    font-family: Georgia, "Yu Mincho", serif;
+    font-size: clamp(1.55rem, 4vw, 2.5rem);
+    font-weight: 700;
+    letter-spacing: 0;
+}
+
+h1 span { color: var(--sakura-dark); }
+
+.icon-button {
+    width: 42px;
+    height: 42px;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: 1.25rem;
+    transition: transform 160ms ease, border-color 160ms ease;
+}
+
+.icon-button:hover { transform: rotate(-35deg); border-color: var(--sakura-dark); }
+
+.mode-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 6px;
+    margin-bottom: 14px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 250, 242, 0.82);
+}
+
+.mode-tabs form { display: block; }
+
+.mode-button {
+    width: 100%;
+    min-height: 44px;
+    border: 0;
+    border-radius: 6px;
+    color: #75685e;
+    background: transparent;
+    font-weight: 750;
+}
+
+.mode-button.active {
+    color: white;
+    background: var(--green);
+    box-shadow: 0 4px 14px rgba(100, 122, 104, 0.22);
+}
+
+.scoreboard {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--paper);
+}
+
+.scoreboard article {
+    display: flex;
+    min-height: 92px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-right: 1px solid var(--line);
+}
+
+.scoreboard article:last-child { border-right: 0; }
+.scoreboard span { color: #776a60; font-size: 0.78rem; }
+.scoreboard strong { margin-top: 4px; font-size: 2rem; line-height: 1; }
+.tie-score strong { color: var(--gold); }
+
+.arena {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 56px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    margin: 14px 0;
+}
+
+.player-panel,
+.opponent-panel {
+    min-width: 0;
+    padding: 18px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: rgba(255, 250, 242, 0.94);
+}
+
+.panel-label {
+    margin: 0 0 12px;
+    color: #776a60;
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.move-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+
+.move-card {
+    display: flex;
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--ink);
+    background: white;
+    transition: transform 150ms ease, border-color 150ms ease, background 150ms ease;
+}
+
+.move-card:hover { transform: translateY(-3px); border-color: var(--sakura-dark); }
+.move-card.selected { border: 2px solid var(--sakura-dark); background: #fff1f4; }
+.move-symbol { font-family: "Yu Mincho", Georgia, serif; font-size: clamp(1.7rem, 5vw, 2.7rem); }
+.move-name { margin-top: 4px; font-size: 0.76rem; font-weight: 750; }
+
+.versus {
+    display: grid;
+    width: 56px;
+    height: 56px;
+    place-items: center;
+    border: 1px solid var(--line);
+    border-radius: 50%;
+    color: var(--red);
+    background: var(--paper);
+    font-family: "Yu Mincho", serif;
+    font-size: 1.25rem;
+    box-shadow: 0 6px 16px rgba(47, 41, 36, 0.08);
+}
+
+.opponent-display {
+    display: flex;
+    aspect-ratio: 2.28 / 1;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed var(--line);
+    border-radius: 8px;
+    background: #fffdf8;
+}
+
+.opponent-symbol { font-family: "Yu Mincho", Georgia, serif; font-size: clamp(2rem, 6vw, 3.2rem); }
+.opponent-name { margin-top: 2px; color: #776a60; font-size: 0.76rem; }
+.opponent-display.reveal { border-style: solid; border-color: var(--sakura-dark); background: #fff1f4; }
+
+.play-button {
+    display: block;
+    width: min(260px, 100%);
+    min-height: 48px;
+    margin: 16px auto;
+    border: 0;
+    border-radius: 7px;
+    color: white;
+    background: var(--red);
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(185, 75, 85, 0.18);
+}
+
+.play-button:disabled { cursor: not-allowed; opacity: 0.42; box-shadow: none; }
+
+.round-result {
+    min-height: 28px;
+    margin: 10px 0;
+    text-align: center;
+    font-family: "Yu Mincho", Georgia, serif;
+    font-size: 1.1rem;
+    font-weight: 800;
+}
+
+.round-result.win { color: var(--sakura-dark); }
+.round-result.lose { color: var(--green); }
+.round-result.tie { color: #9a7b40; }
+
+.history-section {
+    border-top: 1px solid var(--line);
+    padding-top: 16px;
+}
+
+.history-heading { display: flex; align-items: baseline; justify-content: space-between; }
+.history-heading h2 { margin: 0; font-family: Georgia, "Yu Mincho", serif; font-size: 1.1rem; }
+.history-heading span { color: #776a60; font-size: 0.78rem; }
+
+.history-list { display: grid; gap: 6px; margin-top: 10px; }
+.history-row {
+    display: grid;
+    grid-template-columns: 42px 48px 30px 48px 1fr;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px 10px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: rgba(255, 250, 242, 0.88);
+}
+
+.history-row strong { justify-self: end; font-size: 0.82rem; }
+.history-row.win strong { color: var(--sakura-dark); }
+.history-row.lose strong { color: var(--green); }
+.history-row.tie strong { color: #9a7b40; }
+.round-number { color: #9a8f84; font-size: 0.72rem; }
+.round-move { font-family: "Yu Mincho", serif; font-size: 1.2rem; text-align: center; }
+.round-verb { color: var(--sakura-dark); text-align: center; }
+.empty-history { color: #776a60; text-align: center; }
+
+@keyframes enter {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.app-shell > * { animation: enter 320ms ease both; }
+.app-shell > *:nth-child(2) { animation-delay: 50ms; }
+.app-shell > *:nth-child(3) { animation-delay: 100ms; }
+.app-shell > *:nth-child(4) { animation-delay: 150ms; }
+
+@media (max-width: 680px) {
+    .app-shell { width: min(100% - 20px, 960px); margin: 18px auto; }
+    .arena { grid-template-columns: 1fr; }
+    .versus { width: 44px; height: 44px; margin: -2px auto; }
+    .player-panel, .opponent-panel { padding: 12px; }
+    .move-grid { gap: 6px; }
+    .move-card { aspect-ratio: 1.08 / 1; }
+    .mode-tabs { gap: 3px; }
+    .mode-button { min-height: 42px; font-size: 0.82rem; }
+    .history-row { grid-template-columns: 34px 42px 24px 42px 1fr; }
+}

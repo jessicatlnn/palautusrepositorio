@@ -5,20 +5,33 @@ class KPS:
     def __init__(self):
         self._tuomari = Tuomari()
 
+    @property
+    def tuomari(self):
+        return self._tuomari
+
     def pelaa(self):
         while True:
             ekan_siirto = input("Ensimmäisen pelaajan siirto: ")
             tokan_siirto = self._anna_tokan_siirto()
 
-            if not self._onko_ok_siirto(ekan_siirto) or not self._onko_ok_siirto(tokan_siirto):
+            if not self.pelaa_kierros(ekan_siirto, tokan_siirto):
                 break
 
-            self._tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
             print(self._tuomari)
-            self._pelaajan_jalkeen(ekan_siirto)
 
         print("Kiitos!")
         print(self._tuomari)
+
+    def pelaa_kierros(self, ekan_siirto, tokan_siirto=None):
+        if tokan_siirto is None:
+            tokan_siirto = self._anna_tokan_siirto()
+
+        if not self._onko_ok_siirto(ekan_siirto) or not self._onko_ok_siirto(tokan_siirto):
+            return None
+
+        self._tuomari.kirjaa_siirto(ekan_siirto, tokan_siirto)
+        self._pelaajan_jalkeen(ekan_siirto)
+        return tokan_siirto
 
     def _anna_tokan_siirto(self):
         raise NotImplementedError
