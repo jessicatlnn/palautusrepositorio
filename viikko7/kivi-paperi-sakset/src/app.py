@@ -1,3 +1,5 @@
+import os
+import secrets
 from threading import Lock
 from uuid import uuid4
 
@@ -9,7 +11,7 @@ from kps_tekoaly import KPSTekoaly
 
 
 app = Flask(__name__)
-app.secret_key = "kivi-paperi-sakset-local-dev"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or secrets.token_hex(32)
 
 _games = {}
 _games_lock = Lock()

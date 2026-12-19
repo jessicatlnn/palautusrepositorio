@@ -23,7 +23,7 @@ Aja web-käyttöliittymä projektin juuresta:
 uv run python src/app.py
 ```
 
-Web-sovellus käyttää kehityspalvelinta osoitteessa `http://127.0.0.1:8000`. Älä vaihda sitä Macissa porttiin 5000.
+Web-sovellus käyttää kehityspalvelinta osoitteessa `http://127.0.0.1:8000`. Älä vaihda sitä Macissa porttiin 5000. Aseta tuotantoavaimet kuten `FLASK_SECRET_KEY` ympäristömuuttujana, älä kovakoodaa niitä.
 
 Tarkista Python-tiedostojen syntaksi:
 
