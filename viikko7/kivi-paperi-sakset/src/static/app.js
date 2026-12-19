@@ -63,6 +63,12 @@ async function playMove(player, opponent = null) {
     updateResult(data.result, data.result_type);
     updateHistory(data.state.history);
 
+    if (data.state.peli_paattynyt) {
+        document.querySelectorAll('.move-card').forEach((card) => {
+            card.disabled = true;
+        });
+    }
+
     if (opponentDisplay) {
         opponentDisplay.classList.remove('reveal');
         void opponentDisplay.offsetWidth;

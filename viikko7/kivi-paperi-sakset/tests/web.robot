@@ -26,6 +26,15 @@ Tekoälytila palauttaa käyvän siirron
     Status Should Be    200    ${response}
     Should Contain Any    ${response.json()}[opponent]    石    紙    鋏
 
+Peli päättyy viidenteen voittoon
+    Valitse pelitila    friend
+    FOR    ${i}    IN RANGE    5
+        ${response}=    Pelaa ystäväkierros    k    s
+    END
+    Should Be Equal As Numbers    ${response.json()}[state][ekan_pisteet]    5
+    Should Be True    ${response.json()}[state][peli_paattynyt]
+    Should Be Equal    ${response.json()}[state][voittaja]    eka
+
 Pelin nollaus palauttaa pisteet
     Valitse pelitila    friend
     Pelaa ystäväkierros    k    s

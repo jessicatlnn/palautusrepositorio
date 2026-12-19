@@ -10,7 +10,7 @@ class KPS:
         return self._tuomari
 
     def pelaa(self):
-        while True:
+        while not self._tuomari.onko_peli_paattynyt():
             ekan_siirto = input("Ensimmäisen pelaajan siirto: ")
             tokan_siirto = self._anna_tokan_siirto()
 
@@ -23,6 +23,9 @@ class KPS:
         print(self._tuomari)
 
     def pelaa_kierros(self, ekan_siirto, tokan_siirto=None):
+        if self._tuomari.onko_peli_paattynyt():
+            return None
+
         if tokan_siirto is None:
             tokan_siirto = self._anna_tokan_siirto()
 

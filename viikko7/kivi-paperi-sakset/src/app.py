@@ -62,6 +62,8 @@ def _state(player_id):
             "ekan_pisteet": tuomari.ekan_pisteet,
             "tokan_pisteet": tuomari.tokan_pisteet,
             "tasapelit": tuomari.tasapelit,
+            "peli_paattynyt": tuomari.onko_peli_paattynyt(),
+            "voittaja": tuomari.voittaja(),
             "history": list(saved["history"]),
         }
 
@@ -135,6 +137,11 @@ def play():
         }
 
         result, result_type = _round_result(before, after)
+        if tuomari.onko_peli_paattynyt():
+            if tuomari.voittaja() == "eka":
+                result = "Sinä voitit pelin!"
+            else:
+                result = "Vastustaja voitti pelin!"
         round_number = len(saved["history"])
         saved["history"].insert(0, {
             "number": round_number + 1,
