@@ -93,8 +93,12 @@ function updateScore(state) {
 
 function updateResult(result, type) {
     const resultElement = document.querySelector('#round-result');
+    const character = document.querySelector('#happy-character');
     resultElement.className = `round-result ${type}`;
     resultElement.textContent = result;
+
+    character.classList.toggle('happy', type === 'win');
+    character.setAttribute('aria-label', type === 'win' ? 'Iloinen pikkuhahmo' : 'Pikkuhahmo');
 }
 
 function updateHistory(history) {

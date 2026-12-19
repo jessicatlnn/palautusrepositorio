@@ -84,7 +84,18 @@
         <button class="play-button" id="play-button" type="button" disabled>Pelaa kierros</button>
         {% endif %}
 
-        <div class="round-result" id="round-result" aria-live="polite"></div>
+        <div class="result-wrap">
+            <div class="happy-character" id="happy-character" aria-label="Pikkuhahmo" aria-live="polite">
+                <span class="character-ear left"></span>
+                <span class="character-ear right"></span>
+                <span class="character-face">
+                    <span class="character-eye left"></span>
+                    <span class="character-eye right"></span>
+                    <span class="character-mouth"></span>
+                </span>
+            </div>
+            <div class="round-result" id="round-result" aria-live="polite"></div>
+        </div>
 
         <section class="history-section">
             <div class="history-heading">
