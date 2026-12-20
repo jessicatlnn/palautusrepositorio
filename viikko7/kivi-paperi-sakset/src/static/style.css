@@ -26,6 +26,11 @@ body {
 button, input { font: inherit; }
 button { cursor: pointer; }
 
+button:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
 .app-shell {
     width: min(960px, calc(100% - 32px));
     margin: 32px auto;
